@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form + ToDo App</title>
+
+<style>
+/* ---------- GLOBAL ---------- */
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f2f2f2;
+}
+
+/* ---------- GRID LAYOUT ---------- */
+.container{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+/* ---------- FORM CARD ---------- */
+.form-box{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.form-box h2{
+    text-align:center;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+input[type=text],
+input[type=email]{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+/* ---------- TODO SECTION ---------- */
+.todo-box{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.todo-input{
+    display:flex;
+    gap:10px;
+}
+
+.todo-input input{
+    flex:1;
+    padding:10px;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+}
+
+li{
+    background:#e6e6e6;
+    margin-top:10px;
+    padding:10px;
+    display:flex;
+    justify-content:space-between;
+    border-radius:5px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:768px){
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- FORM SECTION -->
+    <div class="form-box">
+        <h2>Contact Form</h2>
+
+        <form id="myForm">
+            <label>Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+
+            <label>Email</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError"></div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- TODO LIST -->
+    <div class="todo-box">
+        <h2>To-Do List</h2>
+
+        <div class="todo-input">
+            <input type="text" id="taskInput" placeholder="Enter task">
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script>
+// ---------- FORM VALIDATION ----------
+document.getElementById("myForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    let nameError = document.getElementById("nameError");
+    let emailError = document.getElementById("emailError");
+
+    nameError.textContent="";
+    emailError.textContent="";
+
+    let valid=true;
+
+    if(name===""){
+        nameError.textContent="Name required";
+        valid=false;
+    }
+
+    if(email===""){
+        emailError.textContent="Email required";
+        valid=false;
+    }
+    else if(!email.includes("@")){
+        emailError.textContent="Invalid email";
+        valid=false;
+    }
+
+    if(valid){
+        alert("Form Submitted Successfully");
+    }
+});
+
+
+// ---------- TODO LIST ----------
+function addTask(){
+    let taskInput=document.getElementById("taskInput");
+    let task=taskInput.value;
+
+    if(task==="") return;
+
+    let li=document.createElement("li");
+    li.textContent=task;
+
+    let btn=document.createElement("button");
+    btn.textContent="Delete";
+    btn.onclick=function(){
+        li.remove();
+    };
+
+    li.appendChild(btn);
+    document.getElementById("taskList").appendChild(li);
+
+    taskInput.value="";
+}
+</script>
+
+</body>
+</html>
